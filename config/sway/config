@@ -19,7 +19,6 @@ set $menu rofi -show drun | dmenu_path | wmenu | xargs swaymsg exec --
 ### Output configuration
 #
 output {
-    "BNQ BenQ EX2510 M9L03495019" mode 1920x1080@120.000Hz pos 0 0
     eDP-1 scale 1.2 pos 1920 180
     * bg #000000 solid_color adaptive_sync on
 }
@@ -240,5 +239,7 @@ bar {
 #
 # Hide container borders adjacent to screen edges.
 hide_edge_borders both
+
+exec_always systemctl --user start sway-session.target
 
 include /etc/sway/config.d/*
