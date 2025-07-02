@@ -1,38 +1,34 @@
 return {
-  'hrsh7th/nvim-cmp',
-  dependencies = {
-    "hrsh7th/cmp-nvim-lsp"
-  },
-  -- Only load if we're in an LSP session,
-  -- since that's all cmp is used for and
-  -- hrsh7th/nvim-cmp#1841 causes massive
-  -- slowdown on large files
-  event = "LspAttach",
-  config = function()
-    local cmp = require("cmp")
-    cmp.setup {
-      mapping = cmp.mapping.preset.insert {
-        ['<CR>'] = cmp.mapping.confirm({
-          behavior = cmp.ConfirmBehavior.Replace,
-          select = true,
-        }),
-        ["<Tab>"] = cmp.mapping(function(fallback)
-          if cmp.visible() then
-            local entry = cmp.get_selected_entry()
-            if not entry then
-              cmp.select_next_item({ behavior = cmp.SelectBehavior.Select })
-            end
-            cmp.confirm()
-          else
-            fallback()
-          end
-        end, {"i", "s"}),
+  "saghen/blink.cmp",
+  -- optional: provides snippets for the snippet source
+  dependencies = { "rafamadriz/friendly-snippets" },
+
+  version = "1.*",
+
+  ---@module "blink.cmp"
+  ---@type blink.cmp.Config
+  opts = {
+    keymap = { preset = "super-tab" },
+
+    completion = {
+      documentation = {
+        auto_show = false
       },
-      sources = {
-        { name = 'nvim_lsp' }
+      menu = {
+        draw = {
+          columns = {
+            { "label", "label_description", gap = 1 },
+            { "kind" }
+          },
+        }
       }
-    }
-    local capabilities = vim.lsp.protocol.make_client_capabilities()
-    capabilities = require('cmp_nvim_lsp').default_capabilities(capabilities)
-  end
+    },
+
+    sources = {
+      default = { "lsp", "path", "snippets", "buffer" },
+    },
+
+    fuzzy = { implementation = "prefer_rust" }
+  },
+  opts_extend = { "sources.default" }
 }
