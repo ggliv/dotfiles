@@ -224,6 +224,13 @@ mode "workspace manip" {
 }
 bindsym $mod+m mode "workspace manip"
 
+bindsym $mod+x mode "xkill"
+  mode "xkill" {
+  bindsym --whole-window button1 kill
+  bindsym Escape mode "default"
+  bindsym Return mode "default"
+}
+
 #
 # Status Bar:
 #
