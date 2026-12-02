@@ -7,31 +7,30 @@ return {
       "williamboman/mason-lspconfig.nvim",
       -- Automatic setup for mason-installed LSP servers
       -- See `:h mason-lspconfig-automatic-server-setup`
-      config = function()
-        local on_attach = function(_, bufnr)
-          local opts = { buffer = bufnr, noremap = true, silent = true }
-          -- These use the tag stack, see `:h tagstack`
-          vim.keymap.set('n', 'gD', vim.lsp.buf.declaration, vim.fn.extend(opts, { desc = "Go to declaration" }))
-          vim.keymap.set('n', 'gd', vim.lsp.buf.definition, vim.fn.extend(opts, { desc = "Go to definition" }))
-          vim.keymap.set('n', 'gi', vim.lsp.buf.implementation, vim.fn.extend(opts, { desc = "Go to implementation" }))
-          vim.keymap.set('n', 'gr', vim.lsp.buf.references, vim.fn.extend(opts, { desc = "Go to references" }))
-          vim.keymap.set('n', '<leader>lr', vim.lsp.buf.rename, vim.fn.extend(opts, { desc = "Rename symbol" }))
-          -- Override dumb indent formatting to use LSP
-          vim.api.nvim_buf_create_user_command(bufnr, 'Format', function(_)
-            vim.lsp.buf.format()
-          end, { desc = 'Format current buffer with LSP', force = true })
+      opts = {},
+    },
+  },
+  config = function()
+    vim.api.nvim_create_autocmd("LspAttach", {
+      group = vim.api.nvim_create_augroup("lsp-attach", { clear = true }),
+      callback = function(ev)
+        local map = function(keys, func, desc)
+          vim.keymap.set('n', keys, func, { buffer = ev.buf, noremap = true, silent = true, desc = desc })
         end
 
-        require("mason-lspconfig").setup {
-          handlers = {
-            function(server)
-              require("lspconfig")[server].setup {
-                on_attach = on_attach
-              }
-            end
-          }
-        }
+        -- These use the tag stack, see `:h tagstack`
+        map('gD', vim.lsp.buf.declaration, "Go to declaration")
+        map('gd', vim.lsp.buf.definition, "Go to definition")
+        map('gi', vim.lsp.buf.implementation, "Go to implementation")
+        map('gr', vim.lsp.buf.references, "Go to references")
+        map('<leader>lr', vim.lsp.buf.rename, "Rename symbol")
+        map('<leader>la', vim.lsp.buf.code_action, "Perform code action")
+
+        -- Override dumb indent formatting to use LSP
+        vim.api.nvim_buf_create_user_command(ev.buf, 'Format', function(_)
+          vim.lsp.buf.format()
+        end, { desc = 'Format current buffer with LSP', force = true })
       end,
-    },
-  }
+    })
+  end,
 }

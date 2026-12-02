@@ -20,7 +20,7 @@ vim.api.nvim_create_autocmd("FileType", {
 vim.api.nvim_create_autocmd("FileType", {
   desc = "Fold with tree-sitter if available",
   callback = function()
-    if require("nvim-treesitter.parsers").has_parser() then
+    if pcall(vim.treesitter.get_parser, buf, lang) then
       vim.opt.foldmethod = "expr"
       vim.opt.foldexpr = "nvim_treesitter#foldexpr()"
     end
