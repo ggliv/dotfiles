@@ -14,13 +14,15 @@ set $term alacritty
 # Your preferred application launcher
 # Note: pass the final command to swaymsg so that the resulting window can be opened
 # on the original workspace that the command was run on.
-set $menu rofi -show drun | dmenu_path | wmenu | xargs swaymsg exec --
+set $menu rofi -show drun
 
 ### Output configuration
 #
-output {
-    eDP-1 scale 1.2 pos 1920 180
-    * bg #000000 solid_color adaptive_sync on
+output eDP-1 {
+    scale 1.2
+    pos 1920 180
+    bg #000000 solid_color
+    adaptive_sync on
 }
 
 ### Idle configuration
@@ -28,6 +30,10 @@ output {
 exec swayidle -w \
          lock 'swaylock --daemonize --color 000000' \
          before-sleep 'loginctl lock-session'
+
+### Notification daemon
+#
+exec mako
 
 ### Input configuration
 #
@@ -83,7 +89,7 @@ input type:keyboard xkb_options compose:ralt
     bindsym XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
 
     # Screenshot
-    bindsym Print exec /usr/bin/grimshot copy area
+    bindsym Print exec grimshot copy area
 
 #
 # Moving around:

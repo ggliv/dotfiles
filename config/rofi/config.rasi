@@ -2,4 +2,4 @@ configuration {
   terminal: "alacritty";
 }
 
-@theme "/usr/share/rofi/themes/purple.rasi"
+@theme "purple"

@@ -1,0 +1,2 @@
+[flags]
+disable_gpu = true # sensor polling prevents dGPU from suspending, eats battery
